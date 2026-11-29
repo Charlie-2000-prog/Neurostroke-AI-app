@@ -45,7 +45,8 @@ A signed-in reviewer uploads a brain image and, in seconds, sees:
 
 | Case prioritization | Analysis dashboard (with explainability) |
 |---|---|
-| ![Case prioritization](screenshots/case-prioritization.png) | ![Dashboard](screenshots/dashboard.png) |
+| ![Case prioritization](<img width="1500" height="1079" alt="case-prioritization" src="https://github.com/user-attachments/assets/572eadea-02f1-4a3f-bb25-b3d8c5dcd059" />
+ | ![Dashboard](screenshots/dashboard.png) |
 
 | Model performance (simulated) | System architecture |
 |---|---|
