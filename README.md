@@ -16,8 +16,8 @@ Author: **Junior Charlie Maposa**
 
 | | |
 |---|---|
-| **▶ Live app** | _[_[ ](https://claude.ai/artifact/Gj88AxARVvSM9SFMN5Hh1K)|
-| **📄 Full case study** | _[[_](https://claude.ai/artifact/MYgeZS4mr8YCGtokmbzSWD) |
+| **▶ Live app** | _[_[[ ](https://claude.ai/artifact/Gj88AxARVvSM9SFMN5Hh1K)]
+| **📄 Full case study** | _[[[_](https://claude.ai/artifact/MYgeZS4mr8YCGtokmbzSWD)]
 | **🎬 Demo video (2–4 min)** | _[paste your YouTube / Loom link here]_ |
 
 **Test account** — Username: `reviewer1` · Password: `NeuroStroke2026`
