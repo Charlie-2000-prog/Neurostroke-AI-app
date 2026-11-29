@@ -123,7 +123,7 @@ Sign in with the test account above, or create your own on the "Create account" 
 Targeting AI/Machine Learning Specialist, Clinical Data Analyst, and Health Care Technology Manager roles.
 
 - _[www.linkedin.com/in/junior-charlie-maposa-ba5652210_
-- _[Portfolio([)](https://charlie-2000-proggithubio.vercel.app/)_
+- _[Portfolio(https://charlie-2000-proggithubio.vercel.app/)_
 
 ## 🙏 Acknowledgments
 
