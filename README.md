@@ -123,7 +123,7 @@ Sign in with the test account above, or create your own on the "Create account" 
 Targeting AI/Machine Learning Specialist, Clinical Data Analyst, and Health Care Technology Manager roles.
 
 - _[www.linkedin.com/in/junior-charlie-maposa-ba5652210_
-- _[Portfolio(https://claude.ai/artifact/MYgeZS4mr8YCGtokmbzSWD)_
+- _[Portfolio([)](https://charlie-2000-proggithubio.vercel.app/)_
 
 ## 🙏 Acknowledgments
 
@@ -132,4 +132,4 @@ Targeting AI/Machine Learning Specialist, Clinical Data Analyst, and Health Care
 - AI assistance: Claude, ChatGPT, Cursor, etc.
 ## 📄 License
 
-Released under the [MSHT License](LICENSE).
+Released under the [MIT License](LICENSE).
