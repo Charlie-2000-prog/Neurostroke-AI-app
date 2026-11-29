@@ -46,11 +46,14 @@ A signed-in reviewer uploads a brain image and, in seconds, sees:
 | Case prioritization | Analysis dashboard (with explainability) |
 |---|---|
 | ![Case prioritization](<img width="1500" height="1079" alt="case-prioritization" src="https://github.com/user-attachments/assets/572eadea-02f1-4a3f-bb25-b3d8c5dcd059" />
- | ![Dashboard](screenshots/dashboard.png) |
+ | ![Dashboard](<img width="1500" height="3652" alt="dashboard" src="https://github.com/user-attachments/assets/3bab080e-69e7-4b93-acfe-e3347a759cdf" />
+ |
 
 | Model performance (simulated) | System architecture |
 |---|---|
-| ![Performance](screenshots/model-performance.png) | ![Architecture](screenshots/architecture.png) |
+| ![Performance](<img width="1500" height="1161" alt="model-performance" src="https://github.com/user-attachments/assets/d6658f07-f8a3-4357-9fab-4121daa5e716" />
+ | ![Architecture]( <img width="1500" height="3925" alt="architecture" src="https://github.com/user-attachments/assets/1464d174-af73-4e7e-b572-5f801aa0bc1a" />
+
 
 ---
 
@@ -119,15 +122,15 @@ Sign in with the test account above, or create your own on the "Create account" 
 **Junior Charlie Maposa** — M.S. Health Care Technology, Clark University.
 Targeting AI/Machine Learning Specialist, Clinical Data Analyst, and Health Care Technology Manager roles.
 
-- _[LinkedIn URL]_
-- _[Portfolio / case-study URL]_
+- _[www.linkedin.com/in/junior-charlie-maposa-ba5652210_
+- _[Portfolio(https://claude.ai/artifact/MYgeZS4mr8YCGtokmbzSWD)_
 
 ## 🙏 Acknowledgments
 
-- Faculty advisor / teammates: _[add here]_
+- Faculty advisor / teammates: _[Professor Jas Gaurav Singh_
 - Fonts: Inter & Fraunces (Google Fonts, OFL)
 - AI assistance: see the AI-use disclosure in the case study
 
 ## 📄 License
 
-Released under the [MIT License](LICENSE).
+Released under the [MSHT License](LICENSE).
