@@ -129,8 +129,7 @@ Targeting AI/Machine Learning Specialist, Clinical Data Analyst, and Health Care
 
 - Faculty advisor / teammates: _[Professor Jas Gaurav Singh_
 - Fonts: Inter & Fraunces (Google Fonts, OFL)
-- AI assistance: see the AI-use disclosure in the case study
-
+- AI assistance: Claude, ChatGPT, Cursor, etc.
 ## 📄 License
 
 Released under the [MSHT License](LICENSE).
