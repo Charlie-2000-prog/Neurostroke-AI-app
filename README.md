@@ -16,9 +16,9 @@ Author: **Junior Charlie Maposa**
 
 | | |
 |---|---|
-| **▶ Live app** | _[_[(https://claude.ai/artifact/Gj88AxARVvSM9SFMN5Hh1K)]
-| **📄 Full case study** | _[(https://claude.ai/artifact/MYgeZS4mr8YCGtokmbzSWD)]
-| **🎬 Demo video (2–4 min)** | _[(https://youtu.be/zH7e-lXzVHw)_ |
+| **▶ Live app** | [Open NeuroStroke AI](https://claude.ai/artifact/Gj88AxARVvSM9SFMN5Hh1K) |
+| **📄 Full case study** | [Read the case study](https://claude.ai/artifact/MYgeZS4mr8YCGtokmbzSWD) |
+| **🎬 Demo video** | [Watch on YouTube](https://youtu.be/zH7e-lXzVHw) |
 
 **Test account** — Username: `reviewer1` · Password: `NeuroStroke2026`
 
@@ -88,8 +88,8 @@ Download the repo and double-click `index.html`.
 
 **Option B — serve it (recommended for full feature support)**
 ```bash
-git clone https://github.com/<your-username>/neurostroke-ai.git
-cd neurostroke-ai
+git clone https://github.com/Charlie-2000-prog/Neurostroke-AI-app.git
+cd Neurostroke-AI-app
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```
@@ -122,12 +122,12 @@ Sign in with the test account above, or create your own on the "Create account" 
 **Junior Charlie Maposa** — M.S. Health Care Technology, Clark University.
 Targeting AI/Machine Learning Specialist, Clinical Data Analyst, and Health Care Technology Manager roles.
 
-- _[www.linkedin.com/in/junior-charlie-maposa-ba5652210_
-- _[Portfolio(https://charlie-2000-proggithubio.vercel.app/)_
+- [LinkedIn](https://www.linkedin.com/in/junior-charlie-maposa-ba5652210)
+- [Portfolio](https://charlie-2000-proggithubio.vercel.app/)
 
 ## 🙏 Acknowledgments
 
-- Faculty advisor / teammates: _[Professor Jas Gaurav Singh_
+- Faculty advisor: Prof. Jas Gaurav Singh, Clark University
 - Fonts: Inter & Fraunces (Google Fonts, OFL)
 - AI assistance: Claude, ChatGPT, Cursor, etc.
 ## 📄 License

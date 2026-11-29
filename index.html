@@ -165,6 +165,10 @@
   .landpoints li{display:flex;gap:10px;align-items:baseline;}
   .landpoints .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 7px;transform:translateY(-1px);}
   .authcard{background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 30px rgba(16,24,38,.08);overflow:hidden;}
+  .welcomeback{padding:22px;}
+  .welcomeback h2{margin:0 0 8px;font-size:20px;}
+  .welcomeback p{color:var(--text-muted);font-size:13.5px;margin:0 0 16px;}
+  .userbtns{display:inline-flex;gap:6px;}
   .authtabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border);}
   .authtabs button{background:var(--panel-alt);border:none;padding:12px;font-size:13px;font-weight:600;color:var(--text-muted);}
   .authtabs button.active{background:var(--panel);color:var(--text);box-shadow:inset 0 -2px 0 var(--accent);}
@@ -353,7 +357,8 @@
     <div class="loginbrand">Neuro<span>Stroke</span> AI</div>
     <div class="landtop-right">
       <span class="landtag">Research prototype</span>
-      <button class="btn small" type="button" data-authtab="signin">Sign in</button>
+      <button class="btn small" type="button" id="landtop-signin" data-authtab="signin">Sign in</button>
+      <button class="btn small primary" type="button" id="landtop-enter" data-action="enterapp" hidden>Enter the app →</button>
     </div>
   </header>
 
@@ -487,6 +492,12 @@
     </div>
 
     <div class="authcard" id="authcard">
+      <div id="welcomeback" class="welcomeback" hidden>
+        <h2>Welcome back, <span id="welcomename"></span></h2>
+        <p>You're already signed in. Take a look around this page, then head into the demo when you're ready.</p>
+        <button class="btn primary" type="button" data-action="enterapp" style="width:100%">Enter the app →</button>
+        <div class="formfoot">Not you? <button type="button" class="linkbtn" data-action="logout">Sign out</button></div>
+      </div>
       <div class="authtabs" role="tablist" aria-label="Create an account or sign in">
         <button type="button" role="tab" id="tab-signup" aria-controls="signupform" aria-selected="true" class="active" data-authtab="signup">Create account</button>
         <button type="button" role="tab" id="tab-signin" aria-controls="loginform" aria-selected="false" data-authtab="signin">Sign in</button>
@@ -1233,6 +1244,7 @@ function sha256Hex(str){
 /* ---------- auth ---------- */
 const AUTH_KEY="neurostroke-demo-user";
 state.auth={user:null};
+state.showLanding=true; // always open on the landing page first
 
 /* Self-service sign-up accounts. This file has no server, so accounts live
    in this browser's localStorage only: they don't sync across devices and
@@ -1263,6 +1275,7 @@ function userRecord(id){
 }
 function signIn(id){
   state.auth.user=id;
+  state.showLanding=false;
   try{ localStorage.setItem(AUTH_KEY,id); }catch{}
   showShellOrLogin();
   render();
@@ -1287,11 +1300,42 @@ function showAuthTab(which){
 }
 function showShellOrLogin(){
   const loggedIn=!!state.auth.user;
-  document.getElementById("loginscreen").style.display = loggedIn ? "none" : "flex";
-  document.getElementById("shell").style.display = loggedIn ? "flex" : "none";
+  const onLanding=!loggedIn || state.showLanding;
+  document.getElementById("loginscreen").style.display = onLanding ? "flex" : "none";
+  document.getElementById("shell").style.display = onLanding ? "none" : "flex";
+  updateLandingForSession();
+  if(onLanding) window.scrollTo(0,0);
+}
+/* When someone is already signed in, the landing page swaps the login form
+   for a "welcome back" panel and the header button becomes "Enter the app". */
+function updateLandingForSession(){
+  const rec=userRecord(state.auth.user);
+  const card=document.getElementById("authcard");
+  const welcome=document.getElementById("welcomeback");
+  const topSignin=document.getElementById("landtop-signin");
+  const topEnter=document.getElementById("landtop-enter");
+  if(!card || !welcome) return;
+  const signedIn=!!rec;
+  card.querySelector(".authtabs").hidden=signedIn;
+  document.getElementById("signupform").hidden = signedIn || document.getElementById("tab-signup").getAttribute("aria-selected")!=="true";
+  document.getElementById("loginform").hidden = signedIn || document.getElementById("tab-signin").getAttribute("aria-selected")!=="true";
+  welcome.hidden=!signedIn;
+  if(topSignin) topSignin.hidden=signedIn;
+  if(topEnter) topEnter.hidden=!signedIn;
+  if(signedIn) document.getElementById("welcomename").textContent=rec.displayName;
+}
+function enterApp(){
+  state.showLanding=false;
+  showShellOrLogin();
+  render();
+}
+function goHome(){
+  state.showLanding=true;
+  showShellOrLogin();
 }
 function logout(){
   state.auth.user=null;
+  state.showLanding=true;
   try{ localStorage.removeItem(AUTH_KEY); }catch{}
   for(const id of ["loginerror","signuperror"]) document.getElementById(id).style.display="none";
   showShellOrLogin();
@@ -1376,7 +1420,7 @@ function render(){
   const userRec = userRecord(state.auth.user);
   document.getElementById("sidebar-user").innerHTML = userRec ? `
     <span class="who" title="${esc(userRec.displayName)}">Signed in as <strong>${esc(userRec.displayName)}</strong> <span class="role">· ${ROLE_LABEL[userRec.role]||"Guest"}</span></span>
-    <button data-action="logout">Sign out</button>
+    <span class="userbtns"><button data-action="gohome" title="Back to the landing page">Home</button><button data-action="logout">Sign out</button></span>
   ` : "";
   document.getElementById("content").innerHTML = VIEWS[state.route]();
   afterRender();
@@ -2824,6 +2868,10 @@ document.addEventListener("click",(e)=>{
 
   const logoutBtn=e.target.closest('[data-action="logout"]');
   if(logoutBtn){ logout(); return; }
+  const enterBtn=e.target.closest('[data-action="enterapp"]');
+  if(enterBtn){ enterApp(); return; }
+  const homeBtn=e.target.closest('[data-action="gohome"]');
+  if(homeBtn){ goHome(); return; }
 
   const themeBtn=e.target.closest("#themetoggle");
   if(themeBtn){ toggleTheme(); return; }
