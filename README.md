@@ -45,15 +45,11 @@ A signed-in reviewer uploads a brain image and, in seconds, sees:
 
 | Case prioritization | Analysis dashboard (with explainability) |
 |---|---|
-| ![Case prioritization](<img width="1500" height="1079" alt="case-prioritization" src="https://github.com/user-attachments/assets/572eadea-02f1-4a3f-bb25-b3d8c5dcd059" />
- | ![Dashboard](<img width="1500" height="3652" alt="dashboard" src="https://github.com/user-attachments/assets/3bab080e-69e7-4b93-acfe-e3347a759cdf" />
- |
+| ![Case prioritization](case-prioritization.png) | ![Analysis dashboard](dashboard.png) |
 
 | Model performance (simulated) | System architecture |
 |---|---|
-| ![Performance](<img width="1500" height="1161" alt="model-performance" src="https://github.com/user-attachments/assets/d6658f07-f8a3-4357-9fab-4121daa5e716" />
- | ![Architecture]( <img width="1500" height="3925" alt="architecture" src="https://github.com/user-attachments/assets/1464d174-af73-4e7e-b572-5f801aa0bc1a" />
-
+| ![Model performance](model-performance.png) | ![System architecture](architecture.png) |
 
 ---
 
@@ -72,10 +68,35 @@ Every uploaded image flows through the same six-stage pipeline. The analysis sta
 
 | Layer | Technology |
 |---|---|
-| **Front end** | React / TypeScript architecture, component-driven UI, custom charts _(this repo ships a self-contained build)_ |
-| **Image analysis** | HTML Canvas + JavaScript — Otsu thresholding, connected-component ROI, first-order statistics, GLCM texture, shape metrics |
-| **Planned back end** | Python, FastAPI, SQLAlchemy, SQLite (per-user case ownership) |
-| **AI / imaging (roadmap)** | scikit-learn, NumPy, pandas; optional PyRadiomics, OpenCV, PyTorch, SHAP |
+| **Front end** | HTML5, CSS3 and vanilla JavaScript in one self-contained file: no framework, no build step, no third-party code |
+| **Image analysis** | HTML Canvas 2D API; Otsu thresholding, skull stripping, connected-component region detection, first-order statistics, GLCM texture and shape metrics |
+| **Scoring & explainability** | Transparent weighted formula ("Heuristic scoring v1"), feature-contribution explanations for every score, urgency tiers from Immediate to Routine |
+| **Onboarding & accessibility** | Narrated guided tour using the Web Speech API, with WebVTT captions and a full transcript |
+| **Security & privacy** | SHA-256-hashed demo credentials; images and cases stay in the viewer's own browser; no server, no tracking |
+| **Hosting & testing** | GitHub Pages and Vercel (static, $0); automated pipeline and end-to-end tests in headless Chrome |
+| **Planned back end** | Python, FastAPI, SQLAlchemy, PostgreSQL, DICOM support, per-user case ownership and audit logging |
+| **ML roadmap** | A model trained with scikit-learn or PyTorch on licensed, de-identified scans; PyRadiomics features; SHAP explanations |
+
+---
+
+## ✅ Testing & results
+
+The analysis pipeline was tested on 9 synthetic images: six brain "phantoms" with a planted lesion (dark/ischemic-like or bright/hemorrhagic-like, varying size, contrast, noise and resolution from 64 to 2,048 px), one with no lesion, and two invalid inputs (a blank image and random noise). Each ran through the same `analyzeUploadedImage` function the app uses.
+
+| Check | Result |
+|---|---|
+| Images analyzed without a crash or script error | **9 / 9** |
+| Planted lesions detected | **6 / 6** |
+| Lesion type correct (ischemic-like vs hemorrhagic-like) | **6 / 6** |
+| Lesion images flagged Urgent | **5 / 6** (the smallest lesion was rated Routine) |
+| No-lesion image scored "No acute finding" | Yes |
+| Blank image rejected with guidance | Yes |
+| Random-noise image rejected | **No** (it was scored "No acute finding") |
+| Analysis time per image | 6–72 ms |
+
+End-to-end browser tests (sign-in, landing page, navigation, the nine-step guided tour, phone and desktop layouts) all passed with no script errors.
+
+These are synthetic test images: the results show the pipeline behaves as designed, **not** clinical accuracy. Rerun them yourself with the scripts in [`tests/`](tests/).
 
 ---
 
@@ -104,6 +125,7 @@ Sign in with the test account above, or create your own on the "Create account" 
 - **Privacy by design** — all image analysis runs on-device in the browser; no upload, no backend, no patient data in transit.
 - **No overclaiming** — demo data is synthetic and clearly labeled; performance metrics are tagged "simulated."
 - **Decision support, not diagnosis** — framed throughout as a human-in-the-loop tool.
+- **Standards followed** — NIST AI Risk Management Framework 1.0, WHO guidance on AI for health, and HIPAA de-identification for any real data. Under the FDA's Clinical Decision Support guidance, software that analyzes medical images is a medical device, so a clinical version would need FDA review.
 
 > ⚠️ **NeuroStroke AI is an academic proof-of-concept. It is not a medical device, is not clinically validated, and must not be used for real diagnosis or treatment decisions.**
 
@@ -111,6 +133,7 @@ Sign in with the test account above, or create your own on the "Create account" 
 
 ## 🗺️ Roadmap
 
+- **v1.1** — reject non-brain images and route small findings to urgent review, closing the two gaps found in testing
 - **v2** — FastAPI backend with persistent, per-user storage and real DICOM support
 - **v3** — a trained, validated model on a licensed, de-identified dataset, with SHAP explanations
 - **v4** — PACS integration, audit logging, and a path toward regulatory review
@@ -123,13 +146,14 @@ Sign in with the test account above, or create your own on the "Create account" 
 Targeting AI/Machine Learning Specialist, Clinical Data Analyst, and Health Care Technology Manager roles.
 
 - [LinkedIn](https://www.linkedin.com/in/junior-charlie-maposa-ba5652210)
-- [Portfolio](https://charlie-2000-proggithubio.vercel.app/)
+- [Portfolio](https://charlie-2000-prog.github.io/) (also on [Vercel](https://charlie-2000-proggithubio.vercel.app/))
 
 ## 🙏 Acknowledgments
 
 - Faculty advisor: Prof. Jas Gaurav Singh, Clark University
-- Fonts: Inter & Fraunces (Google Fonts, OFL)
-- AI assistance: Claude, ChatGPT, Cursor, etc.
+- Fonts: IBM Plex Sans & IBM Plex Mono (Google Fonts, SIL Open Font License)
+- AI assistance: Claude, ChatGPT and Cursor (see the AI-use disclosure in the [case study](https://charlie-2000-prog.github.io/case-study/))
+
 ## 📄 License
 
 Released under the [MIT License](LICENSE).
