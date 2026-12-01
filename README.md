@@ -16,7 +16,7 @@ Author: **Junior Charlie Maposa**
 
 | | |
 |---|---|
-| **▶ Live app** | [Open NeuroStroke AI](https://claude.ai/artifact/Gj88AxARVvSM9SFMN5Hh1K) |
+| **▶ Live app** | [Open NeuroStroke AI](https://charlie-2000-prog.github.io/neurostroke/) |
 | **📄 Full case study** | [Read the case study](https://claude.ai/artifact/MYgeZS4mr8YCGtokmbzSWD) |
 | **🎬 Demo video** | [Watch on YouTube](https://youtu.be/zH7e-lXzVHw) |
 
